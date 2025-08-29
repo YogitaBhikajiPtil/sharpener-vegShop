@@ -1,0 +1,120 @@
+body {
+      background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      background: #e75480;
+      padding: 15px;
+      width: 100%;
+      margin: 0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    form {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    label {
+      text-align: left;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #e75480;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #shopButton {
+      background: #e75480;
+      color: white;
+    }
+
+    #shopButton:hover {
+      background: #d6416a;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+      width: 320px;
+    }
+
+    li {
+      background: #fff;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    .btn-group button {
+      margin-left: 5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .buyBtn {
+      background: #28a745;
+      color: white;
+    }
+
+    .buyBtn:hover {
+      background: #218838;
+    }
+
+    .deleteBtn {
+      background: #dc3545;
+      color: white;
+    }
+
+    .deleteBtn:hover {
+      background: #b52b37;
+    }
+
+    #total {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
