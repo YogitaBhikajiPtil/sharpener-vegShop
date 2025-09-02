@@ -1,90 +1,101 @@
-const apiUrl = "https://crudcrud.com/api/bd199be592514d4aa0d4bcb7f9016f90/lists";
-    const form = document.getElementById("form");
-    const totalDiv = document.getElementById("total");
+const apiUrl = "https://crudcrud.com/api/5abf70d146c048d8afaf3f16294bd031/list"
 
-    // Load items from server
-    function loadItems() {
-      const ul = document.getElementById("ul");
-      ul.innerHTML = ""; // clear old list
-      axios.get(apiUrl)
-        .then(res => {
-          res.data.forEach(item => showList(item));
-          updateTotal();
-        })
-        .catch(err => console.log(err));
+const form = document.getElementById("form");
+
+
+async function getItems(){
+   try{
+     const result = await axios.get(apiUrl);
+     const ul = document.getElementById("ul");
+     ul.innerHTML="";
+     result.data.forEach((item)=>{
+        showVegList(item);
+     })
+     const total=document.getElementById("total");
+       total.textContent = "Total:"+ result.data.length;
+   }
+   catch(err){
+    console.log(err);
+   }
+}
+
+window.addEventListener("DOMContentLoaded",getItems)
+form.addEventListener("submit",(event)=>{
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const price = document.getElementById("price").value;
+    const quantity = document.getElementById("quantity").value;
+
+    const vegList = {
+        name,
+        price,
+        quantity
     }
 
-    // Initial load
-   window.addEventListener("DOMContentLoaded", loadItems);
+    axios.post(apiUrl,vegList)
+       .then((res)=>{
+        showVegList(res.data);
+       })
+       
+       form.reset();
+       getItems();
+      
+       
+})
 
-    // Add new item
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("name").value;
-      const price = parseFloat(document.getElementById("price").value);
-      const quantity = parseInt(document.getElementById("quantity").value, 10);
+function showVegList(item){
+    const ul = document.getElementById("ul"); 
 
-      const list = { name, price, quantity };
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${item.name}  Rs:${item.price}  KG-${item.quantity}</span> `
+    
+    const inputQuantity = document.createElement("input");
+    inputQuantity.type="number";
+    inputQuantity.min = "1";
+    
+    const buyBtn = document.createElement("button");
+    buyBtn.textContent="Buy";
+    buyBtn.className="buyBtn";
 
-      axios.post(apiUrl, list)
-        .then(() => {
-          form.reset();
-          loadItems(); // reload after add
-        })
-        .catch(err => console.log(err));
-    });
+    buyBtn.addEventListener("click",async()=>{
+       const qtyToBuy = parseInt(inputQuantity.value);
 
-    // Show one list item
-    function showList(item) {
-      const ul = document.getElementById("ul");
-      const li = document.createElement("li");
-      li.innerHTML = `<span>${item.name} - Rs:${item.price} - ${item.quantity} KG</span>`;
+       if(!isNaN(qtyToBuy)&&qtyToBuy>0&&item.quantity>=qtyToBuy){
+        item.quantity-=qtyToBuy;
+       }
+       try{
+       await axios.put(`${apiUrl}/${item._id}`,{
+          name:item.name,
+          price:item.price,
+          quantity:item.quantity
+       })
+       getItems();
+       }
+       catch(err){
+        console.log(err);
+       }
+    })
 
-      const btnGroup = document.createElement("div");
-      btnGroup.classList.add("btn-group");
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className="deleteBtn"
 
-      // Buy button
-      const buyBtn = document.createElement("button");
-      buyBtn.textContent = "Buy 1KG";
-      buyBtn.className = "buyBtn";
-      buyBtn.addEventListener("click", () => {
-        if (item.quantity > 0) {
-          item.quantity -= 1;
-          axios.put(`${apiUrl}/${item._id}`, {
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity
-          })
-            .then(loadItems)
-            .catch(err => console.log(err));
-        }
-      });
-
-      // Delete button
-      const deleteBtn = document.createElement("button");
-      deleteBtn.textContent = "Delete";
-      deleteBtn.className = "deleteBtn";
-      deleteBtn.addEventListener("click", () => {
+    deleteBtn.addEventListener("click",()=>{
         axios.delete(`${apiUrl}/${item._id}`)
-          .then(loadItems)
-          .catch(err => console.log(err));
-      });
-
-      btnGroup.appendChild(buyBtn);
-      btnGroup.appendChild(deleteBtn);
-      li.appendChild(btnGroup);
-      ul.appendChild(li);
-    }
-
-    // Update total bill
-    function updateTotal() {
-      axios.get(apiUrl)
-        .then((res) => {
-          let total = 0;
-          res.data.forEach(item => {
-            total += item.price * item.quantity;
-          });
-          totalDiv.textContent = `Total Bill: Rs. ${total}`;
+        .then(
+            getItems
+        )
+        .catch((err)=>{
+            console.log(err)
         })
-        .catch(err => console.log(err));
-    }
+    })
+
+
+    li.appendChild(inputQuantity);
+    li.appendChild(buyBtn);
+    li.appendChild(deleteBtn);
+    ul.appendChild(li);
+}
+
+    
